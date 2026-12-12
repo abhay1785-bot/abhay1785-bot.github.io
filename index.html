@@ -46,6 +46,12 @@
 
   footer { text-align:center; padding:40px 20px; color:var(--dim); font-size:.9rem; }
   footer a { color:var(--text); }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal.open { display:flex; }
+  .modal-box { width:100%; max-width:340px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center; }
+  .modal-box p { color:var(--muted); margin:6px 0 16px; font-size:.9rem; }
+  .opt { display:block; padding:12px; margin-bottom:10px; border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none; font-weight:600; }
+  .opt:hover { border-color:var(--muted); }
   .avatar { width:120px; height:120px; border-radius:50%; object-fit:cover; border:2px solid var(--border); margin-bottom:20px; }
 </style>
 </head>
@@ -142,9 +148,22 @@
   <a href="https://github.com/abhay1785-bot" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/abhay-singh-a73404384" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:abhaysingh010819@gmail.com">abhaysingh010819@gmail.com</a>
 </footer>
 
+<div class="modal" id="contactModal" onclick="if(event.target===this)closeContact()">
+  <div class="modal-box" role="dialog" aria-label="Contact Abhay">
+    <h3>Say hello</h3>
+    <p>Choose how you want to reach me.</p>
+    <a class="opt" href="mailto:abhaysingh010819@gmail.com?subject=Hello">Email</a>
+    <a class="opt" href="https://wa.me/918882785021?text=Hi%20Abhay" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="opt" href="https://www.linkedin.com/in/abhay-singh-a73404384" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="btn btn-outline" onclick="closeContact()">Close</button>
+  </div>
+</div>
+
 <script>
   function scrollToWork() { document.getElementById('work').scrollIntoView({ behavior: 'smooth' }); }
-  function openContact() { window.location.href = 'mailto:abhaysingh010819@gmail.com?subject=Hello'; }
+  function openContact() { document.getElementById('contactModal').classList.add('open'); }
+  function closeContact() { document.getElementById('contactModal').classList.remove('open'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeContact(); });
 </script>
 
 </body>
